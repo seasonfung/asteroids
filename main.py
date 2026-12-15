@@ -2,6 +2,7 @@ from sys import displayhook
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from player import Player
 
 def main() -> None:
     pygame.init()
@@ -11,6 +12,7 @@ def main() -> None:
     # print("Screen width: 1280")
     # print("Screen height: 720")
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    player1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
         log_state()
@@ -19,6 +21,7 @@ def main() -> None:
                 return
 
         screen.fill("black")
+        player1.draw(screen)
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
